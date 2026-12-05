@@ -15,6 +15,6 @@ gem "rubocop-yard"
 
 gem "dotenv", "3.2.0"
 gem "redcarpet", "~> 3.6"
-gem "rubocop", "~> 1.92"
-gem "webmock", "~> 3.36"
+gem "rubocop", "~> 1.93"
+gem "webmock", "~> 3.42"
 gem "yard", "~> 0.9"
