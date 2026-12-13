@@ -16,6 +16,7 @@ gem "rubocop-yard"
 
 gem "bundler-audit", "~> 0.9"
 gem "dotenv", "3.2.0"
+gem "mutant-rspec", "~> 0.17"
 gem "redcarpet", "~> 3.6"
 gem "rubocop", "~> 1.93"
 gem "simplecov", "~> 1.0"
