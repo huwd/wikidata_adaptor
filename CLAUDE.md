@@ -86,6 +86,19 @@ property filter. Each example seeds Ruby's random number generator from
 rerun with the seed it prints. Give any bug a property finds its own
 example-based regression spec as well.
 
+## Code quality reports
+
+```bash
+gem install debride -v 1.15.2   # Once; it runs outside the bundle
+bundle exec rake quality         # RubyCritic smells and score, then debride
+```
+
+RubyCritic writes an HTML report to `tmp/rubycritic`. The advisory
+`quality` CI job compares a pull request's score with the base branch
+and lists debride's findings in the job summary; it never blocks a
+merge. Add public API that only the gem's users call to
+`.debride-allowlist`, and delete anything else debride finds.
+
 ## Environment Variables
 
 - `WIKIBASE_REST_ENDPOINT` — API base URL (default: `https://www.wikidata.org/w/rest.php/wikibase`)
