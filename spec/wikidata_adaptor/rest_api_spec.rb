@@ -40,9 +40,21 @@ RSpec.describe WikidataAdaptor::RestApi do
 
     [".", "..", ""].each do |segment|
       it "refuses #{segment.inspect}, which would change the path" do
-        expect { api_client.get_item_label("Q1", segment) }.to raise_error(ArgumentError, /path segment/)
+        expect { api_client.get_item_label("Q1", segment) }
+          .to raise_error(ArgumentError, "#{segment.inspect} is not a valid path segment")
         expect(a_request(:any, /test\.test/)).not_to have_been_made
       end
+    end
+
+    it "refuses \"..\" given as a Symbol, as it would as a String" do
+      expect { api_client.get_item_label("Q1", :"..") }
+        .to raise_error(ArgumentError, '".." is not a valid path segment')
+    end
+
+    it "accepts an ID that is not a String" do
+      api_client.get_item(42)
+
+      expect(a_request(:get, "#{endpoint}/v1/entities/items/42")).to have_been_made
     end
   end
 
