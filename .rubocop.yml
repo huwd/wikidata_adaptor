@@ -51,5 +51,18 @@ RSpec/InstanceVariable:
   Exclude:
     - "spec/integration/**/*"
 
+# Property specs (spec/properties) describe a behaviour by name, not a
+# class, so mutant does not pick them for its runs; and each example
+# generates its inputs and then checks them, which takes more lines and
+# expectations than an example-based spec.
+RSpec/DescribeClass:
+  Exclude:
+    - "spec/properties/**/*"
 
+RSpec/ExampleLength:
+  Exclude:
+    - "spec/properties/**/*"
 
+RSpec/MultipleExpectations:
+  Exclude:
+    - "spec/properties/**/*"
