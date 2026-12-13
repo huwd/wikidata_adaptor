@@ -1,4 +1,9 @@
-name: Quality checks
+# Every check that must pass before a release, and the release itself:
+# when a push to main changes lib/wikidata_adaptor/version.rb and every
+# blocking job passes, release-check confirms the changelog and tag, and
+# release waits for approval in the release environment, then publishes.
+# See .github/scripts/release.rb.
+name: CI
 
 on:
   push:
@@ -97,15 +102,92 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: bundle exec mutant run --since "origin/${BASE_REF}"
 
+  bundler-audit:
+    name: bundler-audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1.349.0
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+
+      # --update fetches the latest advisory database before checking.
+      - name: Check Gemfile.lock for known advisories
+        run: bundle exec bundle-audit check --update
+
+  # actions.lock matches the workflows, and every locked commit is still
+  # reachable from its tag upstream. Adapted from github/gh-actions-lock's
+  # verify-lockfile.yml.
+  lockfile:
+    name: Verify lockfile
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - run: gh actions-lock --verify
+
+  # SHA pins the lockfile does not cover, such as reusable workflow calls,
+  # match the release tag in their trailing comment.
+  pins:
+    name: Verify SHA pins
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/scripts/verify-pins.sh
+
+  package:
+    name: Build and load the gem
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # No bundle: the release builds the gem with RubyGems alone, too.
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1.349.0
+        with:
+          ruby-version: "4.0"
+          bundler: none
+
+      - name: Build, install and load the gem
+        run: |
+          set -euo pipefail
+          mkdir -p pkg
+          gem build wikidata_adaptor.gemspec --output pkg/wikidata_adaptor.gem
+          gem install pkg/wikidata_adaptor.gem --no-document
+          ruby -r wikidata_adaptor -e 'puts WikidataAdaptor::VERSION'
+
   required:
     name: Required checks
-    # The one check the branch ruleset requires from this workflow, so the
+    # The one check the branch ruleset needs from this workflow, so the
     # ruleset does not name each Ruby version in the matrices: changing a
-    # matrix needs no ruleset change. It always runs, and fails if any job
-    # it needs failed or was cancelled. mutant counts when skipped, as it
-    # is on pushes to main.
+    # matrix needs no ruleset change. A release waits for it too. It always
+    # runs, and fails if any job it needs failed or was cancelled. mutant
+    # counts when skipped, as it is on pushes to main.
     if: always()
-    needs: [lint, unit-test, mutant]
+    needs: [lint, unit-test, mutant, bundler-audit, lockfile, pins, docs-build, package]
     runs-on: ubuntu-latest
     steps:
       - name: Check the needed jobs passed
