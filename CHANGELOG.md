@@ -16,6 +16,10 @@
   `ArgumentError`, and a statement ID's `$` is sent as `%24`.
 - Search and suggest queries are built into the request URL, so logs
   record what was searched for. The request sent is unchanged.
+- Item, property and site IDs are escaped in request paths the same way
+  as language codes and statement IDs: a space becomes `%20` rather than
+  `+`, and an ID of `""`, `.` or `..` raises `ArgumentError` instead of
+  requesting a different path. Valid IDs are unchanged.
 - Test helpers: `stub_rest_api_request` no longer takes a `session:`
   option. Passing one raised `NameError`, because the constant it used
   never existed and the client sends no session. A Hash response body now

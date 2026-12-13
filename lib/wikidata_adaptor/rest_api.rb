@@ -33,9 +33,21 @@ module WikidataAdaptor
 
     private
 
-    # Escapes value for use as one segment of a URL path, so that a
-    # language code or statement ID from user input cannot add segments
-    # or a query and reach another resource. "." and ".." cannot be
+    # The URL of an API path, with each value escaped as one segment, so
+    # a caller's ID or language code cannot add segments or a query.
+    #
+    # @param template [String] the path, with %s where each value goes
+    # @param values [Array<#to_s>] the segments, in order
+    # @raise [ArgumentError] for a value of "", "." or ".."
+    # @example
+    #   api_url("/v1/entities/items/%s/labels/%s", "Q42", "en")
+    def api_url(template, *values)
+      "#{endpoint}#{format(template, *values.map { |value| path_segment(value) })}"
+    end
+
+    # Escapes value for use as one segment of a URL path, so that an ID
+    # or language code from user input cannot add segments or a query and
+    # reach another resource. "." and ".." cannot be
     # escaped away, so they are refused, as is an empty segment.
     #
     # @raise [ArgumentError] for "", "." or ".."
