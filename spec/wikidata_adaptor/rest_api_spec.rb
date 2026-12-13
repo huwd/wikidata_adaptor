@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require "wikidata_adaptor/rest_api"
+require "spec_helper"
+
+RSpec.describe WikidataAdaptor::RestApi do
+  let(:endpoint) { "https://test.test/w/rest.php/wikibase" }
+  let(:api_client) { described_class.new(endpoint) }
+
+  before { stub_request(:any, /test\.test/).to_return(body: "{}") }
+
+  describe "path segments" do
+    it "escapes a language code, so it cannot reach another resource" do
+      api_client.get_item_label("Q1", "../../Q2/labels/en")
+
+      expect(a_request(:get, "#{endpoint}/v1/entities/items/Q1/labels/..%2F..%2FQ2%2Flabels%2Fen")).to have_been_made
+    end
+
+    it "escapes a statement ID, so it cannot reach another resource" do
+      api_client.delete_statement("../entities/items/Q2/statements/x", {})
+
+      expect(a_request(:delete, "#{endpoint}/v1/statements/..%2Fentities%2Fitems%2FQ2%2Fstatements%2Fx")).to have_been_made
+    end
+
+    it "escapes spaces as %20, not +" do
+      api_client.get_item_label("Q1", "en gb")
+
+      expect(a_request(:get, "#{endpoint}/v1/entities/items/Q1/labels/en%20gb")).to have_been_made
+    end
+
+    [".", "..", ""].each do |segment|
+      it "refuses #{segment.inspect}, which would change the path" do
+        expect { api_client.get_item_label("Q1", segment) }.to raise_error(ArgumentError, /path segment/)
+        expect(a_request(:any, /test\.test/)).not_to have_been_made
+      end
+    end
+  end
+end

@@ -20,7 +20,7 @@ module WikidataAdaptor
       #
       # @return [String] Item's label in a specific language.
       def get_item_label(item_id, lang_code)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{path_segment(lang_code)}")
       end
 
       # Retrieve an Item's label in a specific language, using Wikibase language fallback.
@@ -34,7 +34,7 @@ module WikidataAdaptor
       #
       # @return [String] Item's label in a specific language.
       def get_item_label_with_language_fallback(item_id, lang_code)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels_with_language_fallback/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels_with_language_fallback/#{path_segment(lang_code)}")
       end
 
       # Retrieve a Property's labels.
@@ -53,7 +53,7 @@ module WikidataAdaptor
       #
       # @return [String] Property's label in a specific language.
       def get_property_label(property_id, lang_code)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{path_segment(lang_code)}")
       end
 
       # Retrieve a Property's label in a specific language, using Wikibase language fallback.
@@ -67,7 +67,7 @@ module WikidataAdaptor
       #
       # @return [String] Property's label in a specific language.
       def get_property_label_with_language_fallback(property_id, lang_code)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels_with_language_fallback/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels_with_language_fallback/#{path_segment(lang_code)}")
       end
 
       # Replace an Item's label in a specific language.
@@ -78,7 +78,7 @@ module WikidataAdaptor
       #
       # @return [String] The new label value.
       def put_item_label(item_id, lang_code, payload)
-        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{lang_code}", payload)
+        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{path_segment(lang_code)}", payload)
       end
 
       # Replace a Property's label in a specific language.
@@ -89,7 +89,7 @@ module WikidataAdaptor
       #
       # @return [String] The new label value.
       def put_property_label(property_id, lang_code, payload)
-        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{lang_code}", payload)
+        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{path_segment(lang_code)}", payload)
       end
 
       # Apply JSON Patch operations to an Item's labels.
@@ -120,7 +120,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_item_label(item_id, lang_code, payload)
-        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{lang_code}", payload)
+        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/labels/#{path_segment(lang_code)}", payload)
       end
 
       # Delete a Property's label in a specific language.
@@ -131,7 +131,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_property_label(property_id, lang_code, payload)
-        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{lang_code}", payload)
+        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/labels/#{path_segment(lang_code)}", payload)
       end
     end
   end

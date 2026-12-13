@@ -15,7 +15,7 @@ module WikidataAdaptor
 
       # Retrieve a single Statement from an Item.
       def get_item_statement(item_id, statement_id)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{statement_id}")
+        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}")
       end
 
       # Add a Statement to an Item.
@@ -30,7 +30,7 @@ module WikidataAdaptor
 
       # Retrieve a single Statement (global).
       def get_statement(statement_id)
-        get_json("#{endpoint}/v1/statements/#{statement_id}")
+        get_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}")
       end
 
       # Retrieve Statements from a Property.
@@ -40,7 +40,7 @@ module WikidataAdaptor
 
       # Retrieve a single Statement from a Property.
       def get_property_statement(property_id, statement_id)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{statement_id}")
+        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}")
       end
 
       # Add a Statement to a Property.
@@ -61,7 +61,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_item_statement(item_id, statement_id, payload)
-        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{statement_id}", payload)
+        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Replace a Statement on a Property.
@@ -72,7 +72,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_property_statement(property_id, statement_id, payload)
-        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{statement_id}", payload)
+        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Replace a Statement (global).
@@ -82,7 +82,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_statement(statement_id, payload)
-        put_json("#{endpoint}/v1/statements/#{statement_id}", payload)
+        put_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Apply JSON Patch operations to a Statement on an Item.
@@ -93,7 +93,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_item_statement(item_id, statement_id, payload)
-        patch_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{statement_id}", payload)
+        patch_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Apply JSON Patch operations to a Statement on a Property.
@@ -104,7 +104,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_property_statement(property_id, statement_id, payload)
-        patch_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{statement_id}", payload)
+        patch_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Apply JSON Patch operations to a Statement (global).
@@ -114,7 +114,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_statement(statement_id, payload)
-        patch_json("#{endpoint}/v1/statements/#{statement_id}", payload)
+        patch_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Delete a Statement from an Item.
@@ -125,7 +125,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_item_statement(item_id, statement_id, payload)
-        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{statement_id}", payload)
+        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Delete a Statement from a Property.
@@ -136,7 +136,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_property_statement(property_id, statement_id, payload)
-        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{statement_id}", payload)
+        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
       end
 
       # Delete a Statement (global).
@@ -146,7 +146,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_statement(statement_id, payload)
-        delete_json("#{endpoint}/v1/statements/#{statement_id}", payload)
+        delete_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
       end
     end
   end

@@ -20,7 +20,7 @@ module WikidataAdaptor
       #
       # @return [Array<String>] Item's alias in a specific language.
       def get_item_alias(item_id, lang_code)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/aliases/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/aliases/#{path_segment(lang_code)}")
       end
 
       # Add aliases to an Item in a specific language.
@@ -31,7 +31,7 @@ module WikidataAdaptor
       #
       # @return [Array<String>] The updated list of aliases.
       def post_item_aliases(item_id, lang_code, payload)
-        post_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/aliases/#{lang_code}", payload)
+        post_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/aliases/#{path_segment(lang_code)}", payload)
       end
 
       # Retrieve a Property's aliases.
@@ -50,7 +50,7 @@ module WikidataAdaptor
       #
       # @return [Array<String>] Property's aliases in a specific language.
       def get_property_alias(property_id, lang_code)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/aliases/#{lang_code}")
+        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/aliases/#{path_segment(lang_code)}")
       end
 
       # Add aliases to a Property in a specific language.
@@ -61,7 +61,7 @@ module WikidataAdaptor
       #
       # @return [Array<String>] The updated list of aliases.
       def post_property_aliases(property_id, lang_code, payload)
-        post_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/aliases/#{lang_code}", payload)
+        post_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/aliases/#{path_segment(lang_code)}", payload)
       end
 
       # Apply JSON Patch operations to an Item's aliases.

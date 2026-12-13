@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "erb"
+
 # Adapter for the wikibase REST API
 #
 # @see https://doc.wikimedia.org/Wikibase/master/js/rest-api/
@@ -28,5 +30,20 @@ module WikidataAdaptor
     include WikidataAdaptor::RestApi::PropertyDataTypes
     include WikidataAdaptor::RestApi::SearchItem
     include WikidataAdaptor::RestApi::SearchProperty
+
+    private
+
+    # Escapes value for use as one segment of a URL path, so that a
+    # language code or statement ID from user input cannot add segments
+    # or a query and reach another resource. "." and ".." cannot be
+    # escaped away, so they are refused, as is an empty segment.
+    #
+    # @raise [ArgumentError] for "", "." or ".."
+    def path_segment(value)
+      segment = value.to_s
+      raise ArgumentError, "#{segment.inspect} is not a valid path segment" if ["", ".", ".."].include?(segment)
+
+      ERB::Util.url_encode(segment)
+    end
   end
 end
