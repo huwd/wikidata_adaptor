@@ -58,13 +58,10 @@ module WikidataAdaptor
       # @param [Integer] response_status HTTP status code to return
       # @param [Hash] response_headers HTTP headers to return
       # @param [Hash, Array, String] response_body Response body
-      # @param [String, nil] session Optional session token
       #
       # @return [WebMock::RequestStub] The configured stub
-      def stub_rest_api_request(method, path, with: {}, response_status: 200, response_headers: {}, response_body: {}, session: nil)
-        with.merge!(headers: { WikidataAdaptor::RestApi::AUTH_HEADER_NAME => session }) if session
-        session = nil if response_status >= 400
-        to_return = { status: response_status, headers: response_headers, body: prepare_response(response_body, session) }
+      def stub_rest_api_request(method, path, with: {}, response_status: 200, response_headers: {}, response_body: {})
+        to_return = { status: response_status, headers: response_headers, body: prepare_response(response_body) }
         if with.empty?
           stub_request(method, "#{WIKIBASE_REST_ENDPOINT}#{path}").to_return(**to_return)
         else
@@ -74,11 +71,9 @@ module WikidataAdaptor
 
       private
 
-      def prepare_response(response_body, session)
+      def prepare_response(response_body)
         case response_body
-        when Hash
-          response_body.merge(session: session).compact.to_json
-        when Array
+        when Hash, Array
           response_body.to_json
         else # String or other
           response_body

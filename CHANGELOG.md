@@ -1,3 +1,13 @@
+## [Unreleased]
+
+### Fixed
+
+- Test helpers: `stub_rest_api_request` no longer takes a `session:`
+  option. Passing one raised `NameError`, because the constant it used
+  never existed and the client sends no session. A Hash response body now
+  keeps keys whose value is `nil`, as the real API returns them; before,
+  they were removed.
+
 ## [1.0.1] - 2026-06-13
 
 ### Changed
