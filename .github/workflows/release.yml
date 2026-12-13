@@ -25,13 +25,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           show-progress: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "4.0"
           # No cache: this job publishes, so it installs from the lockfile
@@ -109,4 +109,4 @@ jobs:
 
       - name: Publish to RubyGems (Trusted Publishing / OIDC)
         if: ${{ github.event_name == 'push' }}
-        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1
+        uses: rubygems/release-gem@v1.5.0

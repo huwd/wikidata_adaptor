@@ -24,7 +24,9 @@ updates:
           - "minor"
           - "patch"
 
-  # GitHub Actions
+  # GitHub Actions. Dependabot updates .github/workflows/actions.lock in the
+  # same pull request. It cannot see the gh-actions-lock extension version
+  # pinned in verify-pins.yml (--pin vX.Y.Z); bump that by hand.
   # Weekly schedule provides 7-day cooldown between update checks
   - package-ecosystem: "github-actions"
     directory: "/"
