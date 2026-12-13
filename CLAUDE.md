@@ -72,6 +72,20 @@ Build every request URL with `api_url("/v1/.../%s", value)`, which
 escapes each value as one path segment; never interpolate a caller's
 value into a path.
 
+## Property-based tests
+
+```bash
+bundle exec rspec spec/properties                                           # Fixed seed, as CI runs them
+RANTLY_COUNT=1000 PROPERTY_SEED=$RANDOM bundle exec rspec spec/properties   # More, new cases
+```
+
+`spec/properties` generates inputs with Rantly for request URL
+building: IDs in path segments, search parameters and the statement
+property filter. Each example seeds Ruby's random number generator from
+`PROPERTY_SEED` and its own description, so a failure is repeatable:
+rerun with the seed it prints. Give any bug a property finds its own
+example-based regression spec as well.
+
 ## Environment Variables
 
 - `WIKIBASE_REST_ENDPOINT` — API base URL (default: `https://www.wikidata.org/w/rest.php/wikibase`)
