@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-13
+
 ### Changed
 
 - Requires api_adaptor 2.1 or later. It fixes a `NoMethodError` when a
