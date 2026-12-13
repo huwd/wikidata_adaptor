@@ -1,6 +1,6 @@
 # WikidataAdaptor
 
-[![Quality Checks](https://github.com/huwd/wikidata_adaptor/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/huwd/wikidata_adaptor/actions/workflows/quality-checks.yml)
+[![CI](https://github.com/huwd/wikidata_adaptor/actions/workflows/ci.yml/badge.svg)](https://github.com/huwd/wikidata_adaptor/actions/workflows/ci.yml)
 [![Documentation](https://github.com/huwd/wikidata_adaptor/actions/workflows/docs.yml/badge.svg)](https://github.com/huwd/wikidata_adaptor/actions/workflows/docs.yml)
 
 A Ruby gem providing a clean, well-documented interface to the [Wikibase REST API](https://doc.wikimedia.org/Wikibase/master/js/rest-api/). Interact with Wikidata and other Wikibase instances to read and write structured data.
