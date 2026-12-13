@@ -8,6 +8,9 @@ unless defined?(Mutant)
   SimpleCov.start do
     enable_coverage :branch
     skip %r{^/spec/}
+    # SimpleCov skips hidden directories by default, which would leave
+    # .github/scripts/release.rb out of the gates its specs are held to.
+    remove_filter(/\A\..*/)
 
     # CI providers set CI to "true"; any value turns the gates on. lib has
     # few branches (8 when the gates were set), so one untested branch

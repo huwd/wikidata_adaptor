@@ -205,7 +205,7 @@ module Release
   end
 end
 
-# :nocov: - the command line entry point; specs drive Release::Runner directly.
+# simplecov:disable - the command line entry point; specs drive Release::Runner directly.
 if $PROGRAM_NAME == __FILE__
   step = ARGV.fetch(0) { abort "Usage: #{$PROGRAM_NAME} check|prepare|push|finish" }
   abort "Unknown step #{step}" unless %w[check prepare push finish].include?(step)
@@ -216,4 +216,4 @@ if $PROGRAM_NAME == __FILE__
     abort "::error::#{e.message}"
   end
 end
-# :nocov:
+# simplecov:enable
