@@ -205,6 +205,10 @@ A merge that does not change the version publishes nothing. Every step
 can be rerun after a failure: a rerun pushes the gem attached to the
 draft rather than rebuilding it, skips a push RubyGems already has, and
 refuses to continue if RubyGems has a different file for the version.
+When a rerun cannot succeed, merge a fix: a push to `main` that leaves
+the version unchanged resumes its release while the version has a
+changelog section but no tag, reusing the draft and tagging the draft's
+commit.
 
 ### Dry Run (Testing Without Publishing)
 
