@@ -153,7 +153,7 @@ A good flow might look like:
 ## Style
 
 - Double quotes for strings
-- Ruby >= 3.2
+- Ruby >= 3.3
 
 ## Release Process
 

@@ -2,6 +2,10 @@
 
 ### Changed
 
+- **Breaking:** requires Ruby 3.3 or later. Ruby 3.2 reached end of life
+  on 2026-03-31 and no longer receives security fixes, and CI has not
+  tested it since then. On Ruby 3.2, upgrade Ruby before upgrading this
+  gem, or stay on 1.0.x.
 - Requires api_adaptor 2.0, which verifies TLS certificates, drops
   credential headers on cross-origin redirects and keeps pagination on
   the original origin (advisory GHSA-h77w-h9v6-fpw8). Earlier versions

@@ -228,7 +228,7 @@ spec/
 
 ## Requirements
 
-- Ruby >= 3.2.0
+- Ruby >= 3.3.0
 - Bundler
 
 ## Contributing
