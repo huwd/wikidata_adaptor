@@ -8,9 +8,11 @@ module WikidataAdaptor
       #
       # Optional filter:
       #   params[:property] => property ID (e.g., "P31")
-      def get_item_statements(item_id, params = { property: nil })
-        query = params[:property] ? "?property=#{CGI.escape(params[:property])}" : ""
-        get_json("#{api_url("/v1/entities/items/%s/statements", item_id)}#{query}")
+      def get_item_statements(item_id, params = {})
+        url = api_url("/v1/entities/items/%s/statements", item_id)
+        property = params[:property]
+        url += "?property=#{CGI.escape(property)}" if property
+        get_json(url)
       end
 
       # Retrieve a single Statement from an Item.
