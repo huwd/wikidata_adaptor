@@ -1,0 +1,14 @@
+# Methods debride reports as never called, because only callers of the
+# gem call them. One name per line; /regexp/ lines match by pattern.
+# A line starting with # never matches a method, so serves as a comment.
+#
+# Public API, documented with YARD:
+VERSION
+rest_api
+# REST API endpoint methods, named after their HTTP method or the
+# search endpoint they call:
+/\A(get|post|put|patch|delete|search|suggest)_/
+# Test helpers, for users' own specs:
+/\Astub_/
+# Test helper fixtures, which users' specs pass to the stubs and calls:
+/_fixture\z/
