@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+### Added
+
+- Each release has a GitHub Release, with its changelog section as the
+  notes and the published `.gem` attached.
+
 ### Changed
 
 - **Breaking:** requires Ruby 3.3 or later. Ruby 3.2 reached end of life

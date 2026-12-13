@@ -157,79 +157,58 @@ A good flow might look like:
 
 ## Release Process
 
-WikidataAdaptor uses automated publishing to RubyGems via GitHub Actions with OIDC trusted publishing.
+Merging a version bump to `main` releases it, after every check passes
+and a maintainer approves the `release` environment. Nothing is tagged
+or published by hand.
 
 ### Prerequisites (One-time Setup)
 
-1. **Configure RubyGems Trusted Publishing**:
-   - Go to [RubyGems.org](https://rubygems.org) → Account Settings → Publishing
+1. **Create the `release` environment** (Settings → Environments), with
+   a maintainer as a required reviewer. Optionally limit it to `main`.
+2. **Configure RubyGems Trusted Publishing**:
+   - Go to [RubyGems.org](https://rubygems.org) → the gem → Trusted publishers
    - Add trusted publisher:
      - Repository: `huwd/wikidata_adaptor`
-     - Workflow: `release.yml`
-     - Environment: (leave empty)
+     - Workflow: `ci.yml`
+     - Environment: `release`
 
 ### Release Checklist
 
-1. **Update version**:
-   ```bash
-   # Edit lib/wikidata_adaptor/version.rb
-   VERSION = "1.0.0"
-   ```
+1. **Open a release pull request** on a branch, changing only:
+   - `VERSION` in `lib/wikidata_adaptor/version.rb`
+   - `Gemfile.lock`, refreshed with `bundle install` so it records the
+     new version of the gem itself
+   - `CHANGELOG.md`: a `## [1.0.0] - YYYY-MM-DD` heading below an empty
+     `## [Unreleased]`, with the unreleased entries moved under it
 
-2. **Update CHANGELOG.md**:
-   ```markdown
-   ## [1.0.0] - YYYY-MM-DD
+   Commit it as `chore: prepare v1.0.0 release`.
+2. **Merge it.** CI runs every check on the merged commit on `main`.
+3. **Approve the waiting Release job** in the `release` environment.
+4. **Verify** the version on [RubyGems](https://rubygems.org/gems/wikidata_adaptor)
+   and its [GitHub Release](https://github.com/huwd/wikidata_adaptor/releases).
 
-   ### Added
-   - New feature X
+### Automated Release
 
-   ### Changed
-   - Updated Y
+The `release-check` and `release` jobs in `.github/workflows/ci.yml` run
+`.github/scripts/release.rb` on a push to `main` that changes the
+version, once "Required checks" passes:
 
-   ### Fixed
-   - Bug Z
-   ```
+- Check the changelog has the version's section and that its tag is free
+  or already on this commit
+- Draft a GitHub Release with the built gem and the changelog notes
+- Publish that gem to RubyGems using Trusted Publishing (OIDC)
+- Publish the GitHub Release, which tags the commit
 
-3. **Commit changes**:
-   ```bash
-   git add lib/wikidata_adaptor/version.rb CHANGELOG.md
-   git commit -m "chore: Prepare v1.0.0 release"
-   git push origin main
-   ```
-
-4. **Create and push tag**:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-
-5. **GitHub Actions automatically**:
-   - Validates tag format matches semantic versioning
-   - Verifies tag matches `WikidataAdaptor::VERSION`
-   - Confirms CHANGELOG mentions version
-   - Runs full test suite
-   - Runs RuboCop
-   - Builds YARD documentation
-   - Builds gem package
-   - Tests gem installation
-   - Publishes to RubyGems.org
-
-6. **Verify release**:
-   - Check [GitHub Actions](https://github.com/huwd/wikidata_adaptor/actions)
-   - Verify on [RubyGems.org](https://rubygems.org/gems/wikidata_adaptor)
-   - Test installation: `gem install wikidata_adaptor`
+A merge that does not change the version publishes nothing. Every step
+can be rerun after a failure: a rerun pushes the gem attached to the
+draft rather than rebuilding it, skips a push RubyGems already has, and
+refuses to continue if RubyGems has a different file for the version.
 
 ### Dry Run (Testing Without Publishing)
 
-To test the release process without publishing:
-
-1. Go to [Actions → Release RubyGem](https://github.com/huwd/wikidata_adaptor/actions/workflows/release.yml)
-2. Click "Run workflow"
-3. Select branch: `main`
-4. Set dry_run: `true`
-5. Click "Run workflow"
-
-This runs all checks and builds the gem but skips publishing to RubyGems.
+Run the [Release dry run](https://github.com/huwd/wikidata_adaptor/actions/workflows/release.yml)
+workflow by hand from any branch. It builds, installs and loads the gem
+and shows the release notes its version would get. It never publishes.
 
 ### Version Numbering
 
@@ -242,9 +221,9 @@ Follow [Semantic Versioning](https://semver.org/):
 
 ### Troubleshooting
 
-**Tag mismatch error**: Ensure `lib/wikidata_adaptor/version.rb` matches the git tag (without the `v` prefix).
+**Release check fails on the tag**: `vX.Y.Z` already exists on another commit, so that version is already released. Never move a published tag; release a new version instead.
 
-**CHANGELOG error**: Add an entry for the version in CHANGELOG.md following the format:
+**CHANGELOG error**: The release check needs a section for the version in CHANGELOG.md, in the format:
 ```markdown
 ## [1.0.0] - YYYY-MM-DD
 ```
