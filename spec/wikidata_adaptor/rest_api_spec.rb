@@ -35,4 +35,16 @@ RSpec.describe WikidataAdaptor::RestApi do
       end
     end
   end
+
+  describe "search query strings" do
+    it "puts the query in the URL, where the log records it" do
+      log = StringIO.new
+      client = described_class.new(endpoint, logger: Logger.new(log))
+
+      client.search_items("a b&c", "en")
+
+      expect(a_request(:get, "#{endpoint}/v0/search/items?q=a+b%26c&lang=en&limit=10&offset=0")).to have_been_made
+      expect(log.string).to include("q=a+b%26c")
+    end
+  end
 end

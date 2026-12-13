@@ -19,7 +19,7 @@ module WikidataAdaptor
           limit: limit,
           offset: offset
         }
-        get_json("#{endpoint}/v0/search/items", params: params)
+        get_json("#{endpoint}/v0/search/items?#{URI.encode_www_form(params)}")
       end
 
       # Simple Item search by prefix, for labels and aliases
@@ -37,7 +37,7 @@ module WikidataAdaptor
           limit: limit,
           offset: offset
         }
-        get_json("#{endpoint}/v0/suggest/items", params: params)
+        get_json("#{endpoint}/v0/suggest/items?#{URI.encode_www_form(params)}")
       end
     end
   end

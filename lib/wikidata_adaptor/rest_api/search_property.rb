@@ -19,7 +19,7 @@ module WikidataAdaptor
           limit: limit,
           offset: offset
         }
-        get_json("#{endpoint}/v0/search/properties", params: params)
+        get_json("#{endpoint}/v0/search/properties?#{URI.encode_www_form(params)}")
       end
 
       # Simple Property search by prefix, for labels and aliases
@@ -37,7 +37,7 @@ module WikidataAdaptor
           limit: limit,
           offset: offset
         }
-        get_json("#{endpoint}/v0/suggest/properties", params: params)
+        get_json("#{endpoint}/v0/suggest/properties?#{URI.encode_www_form(params)}")
       end
     end
   end
