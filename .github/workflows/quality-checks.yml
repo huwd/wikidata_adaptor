@@ -97,6 +97,29 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: bundle exec mutant run --since "origin/${BASE_REF}"
 
+  required:
+    name: Required checks
+    # The one check the branch ruleset requires from this workflow, so the
+    # ruleset does not name each Ruby version in the matrices: changing a
+    # matrix needs no ruleset change. It always runs, and fails if any job
+    # it needs failed or was cancelled. mutant counts when skipped, as it
+    # is on pushes to main.
+    if: always()
+    needs: [lint, unit-test, mutant]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the needed jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            case "${result}" in
+              success | skipped) ;;
+              *) exit 1 ;;
+            esac
+          done
+
   docs-build:
     name: YARD documentation build
     runs-on: ubuntu-latest
