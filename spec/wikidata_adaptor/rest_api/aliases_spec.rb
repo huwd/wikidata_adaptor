@@ -48,6 +48,14 @@ RSpec.describe WikidataAdaptor::RestApi::Aliases do
         .to eq(["Douglas Noel Adams", "Douglas Noël Adams"])
     end
 
+    it "has a test helper for a 201 Created response" do
+      stub = stub_post_item_aliases_created(item_id, "en", payload)
+      response = api_client.post_item_aliases(item_id, "en", payload)
+
+      expect(response.code).to eq(201)
+      expect(stub).to have_been_requested
+    end
+
     it "raises a 500 response status if there's an unexpected error" do
       stub_post_item_aliases_unexpected_error(item_id, "en", payload)
       expect { api_client.post_item_aliases(item_id, "en", payload) }.to raise_error(ApiAdaptor::HTTPInternalServerError)
@@ -80,6 +88,14 @@ RSpec.describe WikidataAdaptor::RestApi::Aliases do
       stub_post_property_aliases(property_id, "en", payload)
       expect(api_client.post_property_aliases(property_id, "en", payload).parsed_content)
         .to eq(["is a", "is an"])
+    end
+
+    it "has a test helper for a 201 Created response" do
+      stub = stub_post_property_aliases_created(property_id, "en", payload)
+      response = api_client.post_property_aliases(property_id, "en", payload)
+
+      expect(response.code).to eq(201)
+      expect(stub).to have_been_requested
     end
 
     it "raises a 500 response status if there's an unexpected error" do

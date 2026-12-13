@@ -14,6 +14,12 @@ RSpec.describe WikidataAdaptor::RestApi::Statements do
   let(:statement_id) { "Q42$F078E5B3-F9A8-480E-B7AC-D97778CBBEF9" }
 
   describe "#get_item_statements" do
+    it "filters by property, escaping it in the query" do
+      stub_request(:get, "#{endpoint}/v1/entities/items/Q42/statements?property=P31%26x").to_return(body: "{}")
+
+      expect(api_client.get_item_statements(item_id, property: "P31&x").parsed_content).to eq({})
+    end
+
     it "gets all the statements related to an item identified by item_id" do
       stub_get_item_statements(item_id)
       expect(api_client.get_item_statements(item_id).parsed_content.keys)
