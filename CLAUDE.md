@@ -196,7 +196,9 @@ version, once "Required checks" passes:
 - Check the changelog has the version's section and that its tag is free
   or already on this commit
 - Draft a GitHub Release with the built gem and the changelog notes
-- Publish that gem to RubyGems using Trusted Publishing (OIDC)
+- Sign that gem with Sigstore and publish it, with the attestation, to
+  RubyGems using Trusted Publishing (OIDC). sigstore-cli is pinned in
+  `.github/release/Gemfile.lock`; if signing fails, nothing is pushed
 - Publish the GitHub Release, which tags the commit
 
 A merge that does not change the version publishes nothing. Every step
