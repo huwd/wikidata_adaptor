@@ -2,14 +2,14 @@ PATH
   remote: .
   specs:
     wikidata_adaptor (2.0.0)
-      api_adaptor (~> 2.0)
+      api_adaptor (~> 2.1)
 
 GEM
   remote: https://rubygems.org/
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    api_adaptor (2.0.0)
+    api_adaptor (2.1.1)
       base64 (~> 0.3)
       bigdecimal (>= 3.3, < 5.0)
       link_header (~> 0.0.8)

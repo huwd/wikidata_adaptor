@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### Changed
+
+- Requires api_adaptor 2.1 or later. It fixes a `NoMethodError` when a
+  response's `Cache-Control` header has an age with no value, such as
+  `max-age` without `=seconds`. It needs Ruby 3.3 or later, as this gem
+  already does.
+
 ### Fixed
 
 - Published gems carry a Sigstore attestation again, so RubyGems.org
