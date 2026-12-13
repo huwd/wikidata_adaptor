@@ -21,6 +21,9 @@ bundle exec rspec spec/wikidata_adaptor/rest_api/items_spec.rb
 # Single test by line
 bundle exec rspec spec/wikidata_adaptor/rest_api/items_spec.rb:42
 
+# Coverage report in coverage/index.html; CI=1 applies the CI gates
+CI=1 bundle exec rspec
+
 # Lint
 bundle exec rubocop
 
@@ -44,6 +47,7 @@ bundle exec rubocop
 - Integration tests use `include WikidataAdaptor::Integration::Helpers` and are tagged `:integration`
 - Integration tests use `before(:context)` with instance variables (not `let`) to seed data once per group
 - Integration tests are excluded by default; enabled with `INTEGRATION=1`
+- CI fails below 99% line coverage overall or 95% in any file, or below 100% branch coverage. Every `if`, `case` and ternary in `lib` needs a spec for each outcome
 
 ## Environment Variables
 
