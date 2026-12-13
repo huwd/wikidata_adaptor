@@ -7,7 +7,7 @@ unless defined?(Mutant)
   require "simplecov"
   SimpleCov.start do
     enable_coverage :branch
-    add_filter %r{^/spec/}
+    skip %r{^/spec/}
 
     # CI providers set CI to "true"; any value turns the gates on. lib has
     # few branches (8 when the gates were set), so one untested branch
