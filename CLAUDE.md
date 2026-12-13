@@ -24,6 +24,10 @@ bundle exec rspec spec/wikidata_adaptor/rest_api/items_spec.rb:42
 # Coverage report in coverage/index.html; CI=1 applies the CI gates
 CI=1 bundle exec rspec
 
+# Mutation testing: code changed on this branch, as CI runs it; or everything
+bundle exec mutant run --since origin/main
+bundle exec mutant run
+
 # Check Gemfile.lock for gems with known advisories
 bundle exec bundle-audit check --update
 
@@ -52,6 +56,21 @@ bundle exec rubocop
 - Integration tests use `before(:context)` with instance variables (not `let`) to seed data once per group
 - Integration tests are excluded by default; enabled with `INTEGRATION=1`
 - CI fails below 99% line coverage overall or 95% in any file, or below 100% branch coverage. Every `if`, `case` and ternary in `lib` needs a spec for each outcome
+
+## Mutation testing
+
+CI fails a pull request with any surviving mutation in the code it
+changes. Kill a survivor with a spec, or rewrite code whose mutation
+makes no difference. mutant runs only the specs of the most specific
+matching `describe`: specs under `describe "#get_item"` in `Items`'
+spec file are the only ones it runs against `Items#get_item`, so they
+must cover it fully. Use `# mutant:disable - <reason>` above a method
+only for a truly equivalent mutation. The test helpers are not mutated:
+they are mostly literal response payloads.
+
+Build every request URL with `api_url("/v1/.../%s", value)`, which
+escapes each value as one path segment; never interpolate a caller's
+value into a path.
 
 ## Environment Variables
 

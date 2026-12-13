@@ -1,20 +1,25 @@
 # frozen_string_literal: true
 
-require "simplecov"
-SimpleCov.start do
-  enable_coverage :branch
-  add_filter %r{^/spec/}
+# mutant loads this file to run each mutation's specs. Coverage of those
+# partial runs means nothing, and with CI set the gates below would fail
+# the mutant job, so SimpleCov stays off when mutant is running.
+unless defined?(Mutant)
+  require "simplecov"
+  SimpleCov.start do
+    enable_coverage :branch
+    add_filter %r{^/spec/}
 
-  # CI providers set CI to "true"; any value turns the gates on. lib has
-  # few branches (8 when the gates were set), so one untested branch
-  # moves the total by over 10 points: the branch gate stays at 100%.
-  if ENV["CI"]
-    coverage(:line) do
-      minimum 99
-      minimum 95, per: :file
-    end
-    coverage(:branch) do
-      minimum 100
+    # CI providers set CI to "true"; any value turns the gates on. lib has
+    # few branches (8 when the gates were set), so one untested branch
+    # moves the total by over 10 points: the branch gate stays at 100%.
+    if ENV["CI"]
+      coverage(:line) do
+        minimum 99
+        minimum 95, per: :file
+      end
+      coverage(:branch) do
+        minimum 100
+      end
     end
   end
 end
