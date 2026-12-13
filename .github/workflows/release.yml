@@ -34,7 +34,12 @@ jobs:
         uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
         with:
           ruby-version: "4.0"
-          bundler-cache: true
+          # No cache: this job publishes, so it installs from the lockfile
+          # rather than restoring files another run wrote.
+          bundler-cache: false
+
+      - name: Install gems
+        run: bundle install
 
       - name: Validate tag format
         if: github.event_name == 'push'
@@ -54,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(ruby -r ./lib/wikidata_adaptor/version -e 'puts WikidataAdaptor::VERSION')"
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             TAG="${GITHUB_REF_NAME}"
           else
             # For workflow_dispatch, use the version from the code
@@ -65,15 +70,20 @@ jobs:
 
       - name: "Preflight: tag must match WikidataAdaptor::VERSION"
         shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
         run: |
           set -euo pipefail
-          test "v${{ steps.meta.outputs.version }}" = "${{ steps.meta.outputs.tag }}"
+          test "v${VERSION}" = "${TAG}"
 
       - name: "Preflight: CHANGELOG must mention this version"
         shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
         run: |
           set -euo pipefail
-          grep -Eq "^##\\s*\\[?${{ steps.meta.outputs.version }}\\]?([[:space:]-]|$)" CHANGELOG.md
+          grep -Eq "^##\\s*\\[?${VERSION}\\]?([[:space:]-]|$)" CHANGELOG.md
 
       - name: Run test suite
         shell: bash
@@ -93,7 +103,7 @@ jobs:
       - name: Install built gem and require it
         run: |
           set -euo pipefail
-          GEM_FILE="$(ls -1 pkg/*.gem | head -n 1)"
+          GEM_FILE="$(find pkg -name "*.gem" | head -n 1)"
           gem install "$GEM_FILE" --no-document
           ruby -r wikidata_adaptor -e 'puts WikidataAdaptor::VERSION'
 
