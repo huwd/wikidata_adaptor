@@ -1,5 +1,12 @@
+inherit_from: .rubocop_todo.yml
+
+# Combine Exclude lists from .rubocop_todo.yml with the ones here, rather
+# than letting these replace them.
+inherit_mode:
+  merge:
+    - Exclude
+
 plugins:
-  - rubocop-performance
   - rubocop-performance
   - rubocop-rake
   - rubocop-rspec
@@ -17,15 +24,22 @@ Style/StringLiteralsInInterpolation:
   Enabled: true
   EnforcedStyle: double_quotes
 
+# Long URLs and stub payloads read better unwrapped, as in api_adaptor.
 Layout/LineLength:
   Enabled: false
 
-Metrics:
-  Enabled: false
+# Metrics cops run with RuboCop's default limits. Code that broke them when
+# they were turned on is listed in .rubocop_todo.yml, to be brought under the
+# limits rather than having the limits raised to fit it.
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "*.gemspec"
 
-Style/Documentation:
-  Enabled: false
 
+
+# Method names mirror the REST API's endpoints (get_item for GET
+# /entities/items/{id}), which COVERAGE.md maps one to one.
 Naming/AccessorMethodName:
   Enabled: false
 
@@ -37,11 +51,5 @@ RSpec/InstanceVariable:
   Exclude:
     - "spec/integration/**/*"
 
-RSpec/ExampleLength:
-  Enabled: false
 
-RSpec/MultipleExpectations:
-  Enabled: false
 
-RSpec/MultipleMemoizedHelpers:
-  Enabled: false

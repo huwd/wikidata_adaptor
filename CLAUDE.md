@@ -24,7 +24,8 @@ bundle exec rspec spec/wikidata_adaptor/rest_api/items_spec.rb:42
 # Coverage report in coverage/index.html; CI=1 applies the CI gates
 CI=1 bundle exec rspec
 
-# Lint
+# Lint; .rubocop_todo.yml lists files with existing offences, to shrink
+# rather than grow
 bundle exec rubocop
 
 # Integration tests (requires running Wikibase instance)
