@@ -31,6 +31,10 @@ bundle exec mutant run
 # Check Gemfile.lock for gems with known advisories
 bundle exec bundle-audit check --update
 
+# Tag the release on origin/main once its release PR has merged
+bin/release --dry-run
+bin/release
+
 # Lint; .rubocop_todo.yml lists files with existing offences, to shrink
 # rather than grow
 bundle exec rubocop
@@ -170,40 +174,33 @@ WikidataAdaptor uses automated publishing to RubyGems via GitHub Actions with OI
 
 ### Release Checklist
 
-1. **Update version**:
+Changes record themselves under `## [Unreleased]` in `CHANGELOG.md` as
+they merge. A release is then its own pull request.
+
+1. **Open a release pull request** on a branch, changing only:
+   - `VERSION` in `lib/wikidata_adaptor/version.rb`
+   - `Gemfile.lock`, refreshed with `bundle install` so it records the
+     new version of the gem itself
+   - `CHANGELOG.md`: a `## [1.0.0] - YYYY-MM-DD` heading below an empty
+     `## [Unreleased]`, with the unreleased entries moved under it
+
+   Commit it as `chore: prepare v1.0.0 release`.
+
+2. **Merge it** and wait for CI on `main` to pass.
+
+3. **Tag the release**:
    ```bash
-   # Edit lib/wikidata_adaptor/version.rb
-   VERSION = "1.0.0"
+   bin/release --dry-run   # Show the tag and commit it would push
+   bin/release             # Tag origin/main and push the tag
    ```
+   `bin/release` fetches `origin/main`, reads the first version heading
+   in `CHANGELOG.md` at that commit, checks it matches
+   `WikidataAdaptor::VERSION` there, and pushes an annotated `v1.0.0` tag
+   on that commit. It never tags a local checkout. Running it again once
+   the tag is pushed changes nothing, and it refuses if the tag already
+   exists on another commit.
 
-2. **Update CHANGELOG.md**:
-   ```markdown
-   ## [1.0.0] - YYYY-MM-DD
-
-   ### Added
-   - New feature X
-
-   ### Changed
-   - Updated Y
-
-   ### Fixed
-   - Bug Z
-   ```
-
-3. **Commit changes**:
-   ```bash
-   git add lib/wikidata_adaptor/version.rb CHANGELOG.md
-   git commit -m "chore: Prepare v1.0.0 release"
-   git push origin main
-   ```
-
-4. **Create and push tag**:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-
-5. **GitHub Actions automatically**:
+4. **GitHub Actions automatically**:
    - Validates tag format matches semantic versioning
    - Verifies tag matches `WikidataAdaptor::VERSION`
    - Confirms CHANGELOG mentions version
@@ -214,7 +211,7 @@ WikidataAdaptor uses automated publishing to RubyGems via GitHub Actions with OI
    - Tests gem installation
    - Publishes to RubyGems.org
 
-6. **Verify release**:
+5. **Verify release**:
    - Check [GitHub Actions](https://github.com/huwd/wikidata_adaptor/actions)
    - Verify on [RubyGems.org](https://rubygems.org/gems/wikidata_adaptor)
    - Test installation: `gem install wikidata_adaptor`
@@ -242,7 +239,9 @@ Follow [Semantic Versioning](https://semver.org/):
 
 ### Troubleshooting
 
-**Tag mismatch error**: Ensure `lib/wikidata_adaptor/version.rb` matches the git tag (without the `v` prefix).
+**Tag mismatch error**: Ensure `lib/wikidata_adaptor/version.rb` matches the git tag (without the `v` prefix). `bin/release` checks this before tagging.
+
+**`bin/release` says the tag exists on another commit**: that version is already released. Never move a published tag; release a new version instead.
 
 **CHANGELOG error**: Add an entry for the version in CHANGELOG.md following the format:
 ```markdown

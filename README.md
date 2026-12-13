@@ -205,6 +205,26 @@ bundle exec rake yard
 ./script/integration-down  # Stop Wikibase instance
 ```
 
+### Releasing
+
+Merge a release pull request that sets the new version in
+`WikidataAdaptor::VERSION`, `Gemfile.lock` and the first version heading in
+`CHANGELOG.md`. Once CI passes on `main`, run this from your clone:
+
+```bash
+bin/release --dry-run  # Show the tag and commit
+bin/release            # Push the tag
+```
+
+The command fetches `origin/main`, checks the changelog and gem version agree
+at that commit, and pushes the matching `vX.Y.Z` tag. Running it again for
+the same release changes nothing. The pushed tag starts the
+[release workflow](https://github.com/huwd/wikidata_adaptor/actions/workflows/release.yml),
+which tests the tagged commit and publishes the gem to RubyGems using Trusted
+Publishing. If publishing fails, check
+[RubyGems](https://rubygems.org/gems/wikidata_adaptor/versions) for the
+version before retrying.
+
 ### Project Structure
 
 ```

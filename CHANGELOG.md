@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+### Added
+
+- Maintainers can run `bin/release` to tag the version in the changelog
+  on `origin/main`. Use `--dry-run` to preview the tag and commit.
+
 ### Changed
 
 - **Breaking:** requires Ruby 3.3 or later. Ruby 3.2 reached end of life
