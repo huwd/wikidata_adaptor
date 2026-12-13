@@ -6,11 +6,8 @@ on:
       - main
   workflow_dispatch:
 
-# Sets permissions for GitHub Pages deployment
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow only one concurrent deployment
 concurrency:
@@ -25,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: Set up Ruby
@@ -45,6 +43,10 @@ jobs:
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    # Only the deployment writes to Pages, proving its identity with OIDC.
+    permissions:
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages
