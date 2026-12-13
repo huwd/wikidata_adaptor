@@ -1,7 +1,21 @@
 ## [Unreleased]
 
+### Changed
+
+- Requires api_adaptor 2.0, which verifies TLS certificates, drops
+  credential headers on cross-origin redirects and keeps pagination on
+  the original origin (advisory GHSA-h77w-h9v6-fpw8). Earlier versions
+  allowed api_adaptor 1.x, which does none of these.
+
 ### Fixed
 
+- Language codes and statement IDs are escaped in request paths, as
+  item, property and site IDs already were. Before, a value such as
+  `../../Q2/labels/en` reached a different resource, including through
+  the write methods. A value of `""`, `.` or `..` now raises
+  `ArgumentError`, and a statement ID's `$` is sent as `%24`.
+- Search and suggest queries are built into the request URL, so logs
+  record what was searched for. The request sent is unchanged.
 - Test helpers: `stub_rest_api_request` no longer takes a `session:`
   option. Passing one raised `NameError`, because the constant it used
   never existed and the client sends no session. A Hash response body now
