@@ -10,12 +10,12 @@ module WikidataAdaptor
       #   params[:property] => property ID (e.g., "P31")
       def get_item_statements(item_id, params = { property: nil })
         query = params[:property] ? "?property=#{CGI.escape(params[:property])}" : ""
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements#{query}")
+        get_json("#{api_url("/v1/entities/items/%s/statements", item_id)}#{query}")
       end
 
       # Retrieve a single Statement from an Item.
       def get_item_statement(item_id, statement_id)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}")
+        get_json(api_url("/v1/entities/items/%s/statements/%s", item_id, statement_id))
       end
 
       # Add a Statement to an Item.
@@ -25,22 +25,22 @@ module WikidataAdaptor
       #
       # @return [Hash] The newly created Statement.
       def post_item_statement(item_id, payload)
-        post_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements", payload)
+        post_json(api_url("/v1/entities/items/%s/statements", item_id), payload)
       end
 
       # Retrieve a single Statement (global).
       def get_statement(statement_id)
-        get_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}")
+        get_json(api_url("/v1/statements/%s", statement_id))
       end
 
       # Retrieve Statements from a Property.
       def get_property_statements(property_id)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements")
+        get_json(api_url("/v1/entities/properties/%s/statements", property_id))
       end
 
       # Retrieve a single Statement from a Property.
       def get_property_statement(property_id, statement_id)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}")
+        get_json(api_url("/v1/entities/properties/%s/statements/%s", property_id, statement_id))
       end
 
       # Add a Statement to a Property.
@@ -50,7 +50,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The newly created Statement.
       def post_property_statement(property_id, payload)
-        post_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements", payload)
+        post_json(api_url("/v1/entities/properties/%s/statements", property_id), payload)
       end
 
       # Replace a Statement on an Item.
@@ -61,7 +61,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_item_statement(item_id, statement_id, payload)
-        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
+        put_json(api_url("/v1/entities/items/%s/statements/%s", item_id, statement_id), payload)
       end
 
       # Replace a Statement on a Property.
@@ -72,7 +72,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_property_statement(property_id, statement_id, payload)
-        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
+        put_json(api_url("/v1/entities/properties/%s/statements/%s", property_id, statement_id), payload)
       end
 
       # Replace a Statement (global).
@@ -82,7 +82,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The replaced Statement.
       def put_statement(statement_id, payload)
-        put_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
+        put_json(api_url("/v1/statements/%s", statement_id), payload)
       end
 
       # Apply JSON Patch operations to a Statement on an Item.
@@ -93,7 +93,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_item_statement(item_id, statement_id, payload)
-        patch_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
+        patch_json(api_url("/v1/entities/items/%s/statements/%s", item_id, statement_id), payload)
       end
 
       # Apply JSON Patch operations to a Statement on a Property.
@@ -104,7 +104,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_property_statement(property_id, statement_id, payload)
-        patch_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
+        patch_json(api_url("/v1/entities/properties/%s/statements/%s", property_id, statement_id), payload)
       end
 
       # Apply JSON Patch operations to a Statement (global).
@@ -114,7 +114,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Statement.
       def patch_statement(statement_id, payload)
-        patch_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
+        patch_json(api_url("/v1/statements/%s", statement_id), payload)
       end
 
       # Delete a Statement from an Item.
@@ -125,7 +125,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_item_statement(item_id, statement_id, payload)
-        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/statements/#{path_segment(statement_id)}", payload)
+        delete_json(api_url("/v1/entities/items/%s/statements/%s", item_id, statement_id), payload)
       end
 
       # Delete a Statement from a Property.
@@ -136,7 +136,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_property_statement(property_id, statement_id, payload)
-        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/statements/#{path_segment(statement_id)}", payload)
+        delete_json(api_url("/v1/entities/properties/%s/statements/%s", property_id, statement_id), payload)
       end
 
       # Delete a Statement (global).
@@ -146,7 +146,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_statement(statement_id, payload)
-        delete_json("#{endpoint}/v1/statements/#{path_segment(statement_id)}", payload)
+        delete_json(api_url("/v1/statements/%s", statement_id), payload)
       end
     end
   end

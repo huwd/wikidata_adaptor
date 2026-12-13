@@ -10,7 +10,7 @@ module WikidataAdaptor
       #
       # @return [Hash] A single Wikibase Item.
       def get_item(item_id)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}")
+        get_json(api_url("/v1/entities/items/%s", item_id))
       end
 
       # Create a Wikibase Item
@@ -19,7 +19,7 @@ module WikidataAdaptor
       #
       # @return [Hash] A single Wikibase Item.
       def post_item(payload)
-        post_json("#{endpoint}/v1/entities/items", payload)
+        post_json(api_url("/v1/entities/items"), payload)
       end
 
       # Apply JSON Patch operations to an Item.
@@ -29,7 +29,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Item.
       def patch_item(item_id, payload)
-        patch_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}", payload)
+        patch_json(api_url("/v1/entities/items/%s", item_id), payload)
       end
     end
   end

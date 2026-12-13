@@ -22,6 +22,16 @@ RSpec.describe WikidataAdaptor::RestApi do
       expect(a_request(:delete, "#{endpoint}/v1/statements/..%2Fentities%2Fitems%2FQ2%2Fstatements%2Fx")).to have_been_made
     end
 
+    it "escapes an item ID the same way, so it cannot reach another item" do
+      api_client.get_item_label("Q1/../Q2 x", "en")
+
+      expect(a_request(:get, "#{endpoint}/v1/entities/items/Q1%2F..%2FQ2%20x/labels/en")).to have_been_made
+    end
+
+    it "refuses an item ID of \"..\"" do
+      expect { api_client.get_item("..") }.to raise_error(ArgumentError, /path segment/)
+    end
+
     it "escapes spaces as %20, not +" do
       api_client.get_item_label("Q1", "en gb")
 

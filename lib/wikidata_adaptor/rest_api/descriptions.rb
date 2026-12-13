@@ -10,7 +10,7 @@ module WikidataAdaptor
       #
       # @return [Hash] Item's descriptions by language.
       def get_item_descriptions(item_id)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions")
+        get_json(api_url("/v1/entities/items/%s/descriptions", item_id))
       end
 
       # Retrieve an Item's description in a specific language.
@@ -20,7 +20,7 @@ module WikidataAdaptor
       #
       # @return [String] Item's description in a specific language.
       def get_item_description(item_id, lang_code)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions/#{path_segment(lang_code)}")
+        get_json(api_url("/v1/entities/items/%s/descriptions/%s", item_id, lang_code))
       end
 
       # Retrieve an Item's description in a specific language, using Wikibase language fallback.
@@ -34,7 +34,7 @@ module WikidataAdaptor
       #
       # @return [String] Item's description in a specific language.
       def get_item_description_with_language_fallback(item_id, lang_code)
-        get_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions_with_language_fallback/#{path_segment(lang_code)}")
+        get_json(api_url("/v1/entities/items/%s/descriptions_with_language_fallback/%s", item_id, lang_code))
       end
 
       # Retrieve a Property's descriptions.
@@ -43,7 +43,7 @@ module WikidataAdaptor
       #
       # @return [Hash] Property's descriptions by language.
       def get_property_descriptions(property_id)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions")
+        get_json(api_url("/v1/entities/properties/%s/descriptions", property_id))
       end
 
       # Retrieve a Property's description in a specific language.
@@ -53,7 +53,7 @@ module WikidataAdaptor
       #
       # @return [String] Property's description in a specific language.
       def get_property_description(property_id, lang_code)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions/#{path_segment(lang_code)}")
+        get_json(api_url("/v1/entities/properties/%s/descriptions/%s", property_id, lang_code))
       end
 
       # Retrieve a Property's description in a specific language, using Wikibase language fallback.
@@ -67,7 +67,7 @@ module WikidataAdaptor
       #
       # @return [String] Property's description in a specific language.
       def get_property_description_with_language_fallback(property_id, lang_code)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions_with_language_fallback/#{path_segment(lang_code)}")
+        get_json(api_url("/v1/entities/properties/%s/descriptions_with_language_fallback/%s", property_id, lang_code))
       end
 
       # Replace an Item's description in a specific language.
@@ -78,7 +78,7 @@ module WikidataAdaptor
       #
       # @return [String] The new description value.
       def put_item_description(item_id, lang_code, payload)
-        put_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions/#{path_segment(lang_code)}", payload)
+        put_json(api_url("/v1/entities/items/%s/descriptions/%s", item_id, lang_code), payload)
       end
 
       # Replace a Property's description in a specific language.
@@ -89,7 +89,7 @@ module WikidataAdaptor
       #
       # @return [String] The new description value.
       def put_property_description(property_id, lang_code, payload)
-        put_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions/#{path_segment(lang_code)}", payload)
+        put_json(api_url("/v1/entities/properties/%s/descriptions/%s", property_id, lang_code), payload)
       end
 
       # Apply JSON Patch operations to an Item's descriptions.
@@ -99,7 +99,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated descriptions.
       def patch_item_descriptions(item_id, payload)
-        patch_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions", payload)
+        patch_json(api_url("/v1/entities/items/%s/descriptions", item_id), payload)
       end
 
       # Apply JSON Patch operations to a Property's descriptions.
@@ -109,7 +109,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated descriptions.
       def patch_property_descriptions(property_id, payload)
-        patch_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions", payload)
+        patch_json(api_url("/v1/entities/properties/%s/descriptions", property_id), payload)
       end
 
       # Delete an Item's description in a specific language.
@@ -120,7 +120,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_item_description(item_id, lang_code, payload)
-        delete_json("#{endpoint}/v1/entities/items/#{CGI.escape(item_id)}/descriptions/#{path_segment(lang_code)}", payload)
+        delete_json(api_url("/v1/entities/items/%s/descriptions/%s", item_id, lang_code), payload)
       end
 
       # Delete a Property's description in a specific language.
@@ -131,7 +131,7 @@ module WikidataAdaptor
       #
       # @return [String] Confirmation message.
       def delete_property_description(property_id, lang_code, payload)
-        delete_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}/descriptions/#{path_segment(lang_code)}", payload)
+        delete_json(api_url("/v1/entities/properties/%s/descriptions/%s", property_id, lang_code), payload)
       end
     end
   end
