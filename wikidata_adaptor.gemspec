@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description = "Use the Wikibase Action and REST API to interact with wikidata"
   spec.homepage = "https://github.com/huwd/wikidata_adaptor"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.2.0"
+  spec.required_ruby_version = ">= 3.3.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/huwd/wikidata_adaptor"
