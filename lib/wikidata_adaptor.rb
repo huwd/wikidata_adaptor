@@ -5,6 +5,12 @@ require "api_adaptor"
 require_relative "wikidata_adaptor/version"
 require_relative "wikidata_adaptor/rest_api"
 
+# A Ruby client for the Wikibase REST API, which Wikidata serves.
+#
+# @example
+#   WikidataAdaptor.rest_api.get_item("Q42")
+#
+# @see WikidataAdaptor::RestApi
 module WikidataAdaptor
   # Base error class for WikidataAdaptor exceptions
   class Error < StandardError; end
