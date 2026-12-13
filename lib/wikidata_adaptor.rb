@@ -29,6 +29,6 @@ module WikidataAdaptor
   #
   # @return [WikidataAdaptor::RestApi]
   def self.rest_api
-    WikidataAdaptor::RestApi.new(rest_endpoint)
+    RestApi.new(rest_endpoint)
   end
 end
