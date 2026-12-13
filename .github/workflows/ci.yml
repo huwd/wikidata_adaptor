@@ -280,7 +280,15 @@ jobs:
     name: Release check
     # Read-only: decides whether this push changed the version and, if so,
     # checks the changelog and tag before the release asks for approval.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    #
+    # Without a status function, `if:` implies success(), which counts
+    # every job upstream, not only the ones needed directly: mutant, which
+    # is skipped on pushes, would skip this job through "Required checks".
+    # So it checks that job's own result instead, which already accounts
+    # for mutant being skipped.
+    if: >-
+      !cancelled() && needs.required.result == 'success' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: required
     runs-on: ubuntu-latest
     outputs:
@@ -310,7 +318,10 @@ jobs:
   release:
     name: Release
     needs: release-check
-    if: needs.release-check.outputs.release == 'true'
+    # As in release-check: an implied success() would see mutant skipped.
+    if: >-
+      !cancelled() && needs.release-check.result == 'success' &&
+      needs.release-check.outputs.release == 'true'
     runs-on: ubuntu-latest
     # Waits for a reviewer's approval. RubyGems' trusted publisher for this
     # gem names ci.yml and this environment, so no other job can publish.
