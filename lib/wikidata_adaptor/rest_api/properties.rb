@@ -10,7 +10,7 @@ module WikidataAdaptor
       #
       # @return [Hash] A single Wikibase Property.
       def get_property(property_id)
-        get_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}")
+        get_json(api_url("/v1/entities/properties/%s", property_id))
       end
 
       # Create a Wikibase Property.
@@ -19,7 +19,7 @@ module WikidataAdaptor
       #
       # @return [Hash] A single Wikibase Property.
       def post_property(payload)
-        post_json("#{endpoint}/v1/entities/properties", payload)
+        post_json(api_url("/v1/entities/properties"), payload)
       end
 
       # Apply JSON Patch operations to a Property.
@@ -29,7 +29,7 @@ module WikidataAdaptor
       #
       # @return [Hash] The updated Property.
       def patch_property(property_id, payload)
-        patch_json("#{endpoint}/v1/entities/properties/#{CGI.escape(property_id)}", payload)
+        patch_json(api_url("/v1/entities/properties/%s", property_id), payload)
       end
     end
   end
