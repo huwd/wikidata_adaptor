@@ -114,6 +114,25 @@ properties = client.search_properties("instance of")
 
 ### Writing Data (requires authentication)
 
+A bearer token identifies the account. Wikidata can still require
+[hCaptcha for API edits](https://www.wikidata.org/wiki/Wikidata:REST_API#hCaptcha).
+If a write returns HTTP 403 with `code: "captcha-required"`, check
+`context.captcha.error` (for example, `missing-token` or `forceshowcaptcha`).
+Reads can still work. Retrying the same request won't answer the challenge.
+
+Before starting a batch, check the account's effective rights on Wikidata.
+Send an authenticated [userinfo query](https://www.mediawiki.org/wiki/API:Userinfo)
+to `https://www.wikidata.org/w/api.php?action=query&meta=userinfo&uiprop=rights&format=json`
+with the same account. If `query.userinfo.rights` omits `skipcaptcha`, pause
+the batch.
+
+[Wikimedia's hCaptcha rules](https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha)
+can apply even to autoconfirmed accounts with fewer than 10 local edits or
+after prolonged inactivity. After inactivity, make a genuine edit on the
+Wikidata website, complete any challenge and check the rights again.
+For unattended edits, follow [Wikidata's bot approval process](https://www.wikidata.org/wiki/Wikidata:Bots).
+The `bot` right exempts an account from the edit count rule.
+
 ```ruby
 # Configure an authenticated REST API client with a bearer token
 rest_api = WikidataAdaptor::RestApi.new(
