@@ -3,6 +3,7 @@
 # A line starting with # never matches a method, so serves as a comment.
 #
 # Public API, documented with YARD:
+captcha_error
 VERSION
 rest_api
 # REST API endpoint methods, named after their HTTP method or the

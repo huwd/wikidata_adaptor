@@ -181,6 +181,48 @@ client.delete_item_label("Q42", "en", {
 })
 ```
 
+#### Accounts that can edit through the API
+
+Since 1 December 2026, Wikidata has asked for an hCaptcha on API edits
+from accounts without the `skipcaptcha` right
+([Tech News 2026, issue 49](https://diff.wikimedia.org/2026/11/30/tech-news-2026-issue-49/),
+[Wikidata:REST API](https://www.wikidata.org/wiki/Wikidata:REST_API)).
+A bearer token is still needed, but it is no longer enough: the account
+behind it needs `skipcaptcha` too. Being autoconfirmed does not give it,
+however many edits the account has made. It normally comes with an
+approved bot account: see
+[Wikidata:Requests for permissions/Bot](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Bot).
+Reads are not affected.
+
+Without it, every write raises `WikidataAdaptor::CaptchaRequired`.
+Retrying will not help, and this gem does not try to solve or get
+around the CAPTCHA: the fix is an account with the right permissions.
+
+```ruby
+begin
+  client.post_item(payload)
+rescue WikidataAdaptor::CaptchaRequired => e
+  logger.warn("Wikidata wants a CAPTCHA (#{e.captcha_error}); pausing edits")
+end
+```
+
+`captcha_error` is Wikidata's reason, from `context.captcha.error` in
+the response, such as `missing-token` or `forceshowcaptcha`; it is
+worth logging. `CaptchaRequired` is an `ApiAdaptor::HTTPForbidden`, so
+code that already rescues that still catches it, and any other 403 is
+raised as before.
+
+To check an account before a batch of edits, ask Wikidata's Action API
+for its rights, sending the same bearer token, and look for
+`skipcaptcha` in `query.userinfo.rights`:
+
+```text
+https://www.wikidata.org/w/api.php?action=query&meta=userinfo&uiprop=rights&format=json
+```
+
+This gem wraps only the REST API, so it does not make that request for
+you.
+
 ### Using Different Wikibase Instances
 
 By default, the gem connects to Wikidata. To use a different Wikibase instance:
