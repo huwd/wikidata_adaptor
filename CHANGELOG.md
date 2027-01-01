@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Changed
+
+- Requests name `wikidata_adaptor/<version>` in their `User-Agent`,
+  after your application's name, version and contact, as Wikimedia's
+  User-Agent policy asks. Set those details with `ApiAdaptor.configure`
+  or `APP_NAME`, `APP_VERSION` and `APP_CONTACT`; see the README.
+- Needs api_adaptor 2.2 or later, which builds that header.
+
 ## [2.0.1] - 2026-12-13
 
 ### Changed

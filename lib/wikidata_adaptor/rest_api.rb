@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "erb"
+require_relative "version"
 
 # Adapter for the wikibase REST API
 #
@@ -8,6 +9,10 @@ require "erb"
 module WikidataAdaptor
   # Wikidata REST API class
   class RestApi < ApiAdaptor::Base
+    # Names this gem in every request's User-Agent, after the
+    # application's details and before api_adaptor's.
+    user_agent_product "wikidata_adaptor", VERSION
+
     require_relative "rest_api/open_api_document"
     require_relative "rest_api/items"
     require_relative "rest_api/sitelinks"
