@@ -145,14 +145,12 @@ properties = client.search_properties("instance of")
 ### Writing Data (requires authentication)
 
 ```ruby
-# Configure an authenticated REST API client with a bearer token
-rest_api = WikidataAdaptor::RestApi.new(
+# An authenticated REST API client, with a bearer token
+client = WikidataAdaptor::RestApi.new(
   "https://www.wikidata.org/w/rest.php/wikibase",
   bearer_token: "your_oauth_token"
 )
 
-# Build a WikidataAdaptor client using the authenticated REST API instance
-client = WikidataAdaptor::Client.new(rest_api: rest_api)
 # Create a new item
 new_item = client.post_item({
   item: {
