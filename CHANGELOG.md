@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+### Added
+
+- Support for Ruby 4.1. Every change is now tested on Ruby 3.3, 3.4,
+  4.0 and 4.1.
+
 ### Changed
 
 - Requests name `wikidata_adaptor/<version>` in their `User-Agent`,
