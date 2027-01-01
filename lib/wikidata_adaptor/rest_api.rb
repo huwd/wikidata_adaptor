@@ -2,6 +2,7 @@
 
 require "erb"
 require_relative "version"
+require_relative "captcha_required"
 
 # Adapter for the wikibase REST API
 #
@@ -24,6 +25,7 @@ module WikidataAdaptor
     require_relative "rest_api/property_data_types"
     require_relative "rest_api/search_item"
     require_relative "rest_api/search_property"
+    require_relative "rest_api/captcha"
     include WikidataAdaptor::RestApi::OpenApiDocument
     include WikidataAdaptor::RestApi::Items
     include WikidataAdaptor::RestApi::Sitelinks
@@ -35,6 +37,7 @@ module WikidataAdaptor
     include WikidataAdaptor::RestApi::PropertyDataTypes
     include WikidataAdaptor::RestApi::SearchItem
     include WikidataAdaptor::RestApi::SearchProperty
+    include WikidataAdaptor::RestApi::Captcha
 
     private
 

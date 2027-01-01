@@ -3,6 +3,7 @@
 require "api_adaptor"
 
 require_relative "wikidata_adaptor/version"
+require_relative "wikidata_adaptor/captcha_required"
 require_relative "wikidata_adaptor/rest_api"
 
 # A Ruby client for the Wikibase REST API, which Wikidata serves.

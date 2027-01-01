@@ -4,6 +4,12 @@
 
 - Support for Ruby 4.1. Every change is now tested on Ruby 3.3, 3.4,
   4.0 and 4.1.
+- `WikidataAdaptor::CaptchaRequired`, raised by every write when
+  Wikidata refuses the edit until a CAPTCHA is solved, as it has for
+  accounts without the `skipcaptcha` right since 1 December 2026. It is
+  a subclass of `ApiAdaptor::HTTPForbidden`, so existing rescues still
+  catch it, and `#captcha_error` gives Wikidata's reason. The README
+  explains which accounts can edit and how to check one.
 
 ### Changed
 
