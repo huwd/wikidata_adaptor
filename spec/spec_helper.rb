@@ -59,6 +59,18 @@ RSpec.configure do |config|
     c.syntax = :expect
   end
 
+  # Every request names the application in its User-Agent. Fixed
+  # details keep the header the same whatever APP_* the environment has,
+  # and api_adaptor does not warn that they are unset.
+  config.before do
+    ApiAdaptor.reset_configuration!
+    ApiAdaptor.configure do |c|
+      c.app_name = "WikidataSpecs"
+      c.app_version = "1.0"
+      c.app_contact = "specs@example.com"
+    end
+  end
+
   # Exclude integration tests by default unless INTEGRATION=1 is set
   config.filter_run_excluding integration: true unless ENV["INTEGRATION"] == "1"
 end
