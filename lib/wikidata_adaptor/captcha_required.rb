@@ -6,9 +6,12 @@ module WikidataAdaptor
   # accounts without the +skipcaptcha+ right, and answers with a 403
   # whose body has the code +captcha-required+.
   #
-  # Retrying will not help, and this gem does not try to solve or get
-  # around the CAPTCHA. Edit from an account with +skipcaptcha+, normally
-  # an approved bot account; see the README.
+  # Sending the same request again will be refused again. Fix the
+  # account first: an account with few local edits, or none for a long
+  # time, can be challenged whatever its groups, and one edit through the
+  # website restores the exemption after a long gap. For unattended edits,
+  # use a bot account. See the README. This gem does not try to solve or
+  # get around the CAPTCHA.
   #
   # It is a subclass of ApiAdaptor::HTTPForbidden, so code that rescues
   # that still catches it. The original error is its +cause+.

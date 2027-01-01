@@ -183,20 +183,33 @@ client.delete_item_label("Q42", "en", {
 
 #### Accounts that can edit through the API
 
-Since 1 December 2026, Wikidata has asked for an hCaptcha on API edits
-from accounts without the `skipcaptcha` right
-([Tech News 2026, issue 49](https://diff.wikimedia.org/2026/11/30/tech-news-2026-issue-49/),
-[Wikidata:REST API](https://www.wikidata.org/wiki/Wikidata:REST_API)).
-A bearer token is still needed, but it is no longer enough: the account
-behind it needs `skipcaptcha` too. Being autoconfirmed does not give it,
-however many edits the account has made. It normally comes with an
-approved bot account: see
-[Wikidata:Requests for permissions/Bot](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Bot).
-Reads are not affected.
+Since 1 December 2026, Wikidata has asked for an hCaptcha on edits made
+through the API by accounts without the `skipcaptcha` right
+([Wikidata:REST API](https://www.wikidata.org/wiki/Wikidata:REST_API),
+[Wikimedia's hCaptcha page](https://www.mediawiki.org/wiki/Product_Safety_and_Integrity/hCaptcha)).
+A bearer token is still needed, but it is not enough on its own. Reads
+are not affected.
 
-Without it, every write raises `WikidataAdaptor::CaptchaRequired`.
-Retrying will not help, and this gem does not try to solve or get
-around the CAPTCHA: the fix is an account with the right permissions.
+Wikimedia describes the requirement as applying to accounts that are not
+autoconfirmed. But two conditions apply "regardless of which user groups
+you have", so even an account whose groups grant `skipcaptcha` can be
+challenged:
+
+- it has fewer than 10 local edits on Wikidata
+- it has made no edits for a long time, which Wikimedia does not
+  specify. Making an edit restores the exemption. API edits are the ones
+  being challenged, so make that edit through the Wikidata website.
+
+For unattended edits, use a bot account. Accounts with the `bot` right
+are currently exempt, including from the edit-count rule; to get it,
+see [Wikidata:Requests for permissions/Bot](https://www.wikidata.org/wiki/Wikidata:Requests_for_permissions/Bot).
+A bot still on trial should ask for the bot group, or ask stewards for
+the global CAPTCHA exemptions group. Questions about the requirement go
+to [its talk page](https://www.mediawiki.org/wiki/Talk:Product_Safety_and_Integrity/hCaptcha).
+
+When Wikidata wants a CAPTCHA, the REST API answers a write with HTTP
+403 and `code: "captcha-required"`, and every write method raises
+`WikidataAdaptor::CaptchaRequired`:
 
 ```ruby
 begin
@@ -212,9 +225,17 @@ worth logging. `CaptchaRequired` is an `ApiAdaptor::HTTPForbidden`, so
 code that already rescues that still catches it, and any other 403 is
 raised as before.
 
+Sending the same request again will be refused again. Fix the account
+first, by making an edit on the website after a long gap or by editing
+from a bot account, and then retry. This gem does not solve or get
+around CAPTCHAs. Wikimedia's hCaptcha page explains how tools used
+interactively by people can ask them to complete one.
+
 To check an account before a batch of edits, ask Wikidata's Action API
 for its rights, sending the same bearer token, and look for
-`skipcaptcha` in `query.userinfo.rights`:
+`skipcaptcha` in `query.userinfo.rights`. The rights it lists take the
+edit-count and inactivity conditions into account, so this catches an
+account that its groups alone would exempt:
 
 ```text
 https://www.wikidata.org/w/api.php?action=query&meta=userinfo&uiprop=rights&format=json
