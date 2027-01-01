@@ -72,6 +72,36 @@ end
 - **[Wikibase REST API Reference](https://doc.wikimedia.org/Wikibase/master/js/rest-api/)** - Official API docs
 - **[CHANGELOG](CHANGELOG.md)** - Version history and changes
 
+## Identifying your application
+
+Every request sends a `User-Agent` that names your application, then
+`wikidata_adaptor` and `api_adaptor`:
+
+```text
+FamilyTree/3.1.0 (me@example.org) wikidata_adaptor/2.1.0 api_adaptor/2.2.0
+```
+
+Wikimedia's [User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy)
+asks for this: a descriptive name, a version and a way to contact you,
+followed by the library. Wikimedia may block clients with generic user
+agents without notice.
+
+Set your application's details once, at startup:
+
+```ruby
+ApiAdaptor.configure do |config|
+  config.app_name = "FamilyTree"
+  config.app_version = "3.1.0"
+  config.app_contact = "me@example.org" # an email address or URL
+end
+```
+
+or in the environment, as `APP_NAME`, `APP_VERSION` and `APP_CONTACT`. Any
+detail left unset is left out of the header, and api_adaptor warns once on
+stderr. To raise an error instead, set `config.strict_user_agent = true`;
+see [api_adaptor's User-Agent
+documentation](https://github.com/huwd/api_adaptor#user-agent).
+
 ## Usage
 
 ### Reading Data
