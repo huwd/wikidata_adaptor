@@ -134,7 +134,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -218,7 +218,7 @@ GEM
       virtus (~> 2.0)
     securerandom (0.4.1)
     sexp_processor (4.17.6)
-    simplecov (1.3.2)
+    simplecov (1.3.3)
     sorbet-runtime (0.6.13758)
     thor (1.5.0)
     thread_safe (0.3.6)
