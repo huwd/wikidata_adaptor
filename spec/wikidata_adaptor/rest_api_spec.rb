@@ -9,6 +9,25 @@ RSpec.describe WikidataAdaptor::RestApi do
 
   before { stub_request(:any, /test\.test/).to_return(body: "{}") }
 
+  describe "User-Agent" do
+    let(:product) { "wikidata_adaptor/#{WikidataAdaptor::VERSION}" }
+    let(:user_agent) { %r{\AWikidataSpecs/1\.0 \(specs@example\.com\) #{Regexp.escape(product)} api_adaptor/} }
+
+    it "names wikidata_adaptor after the application and before api_adaptor" do
+      expect(described_class.user_agent_products).to eq([product])
+    end
+
+    it "sends it on requests" do
+      stub = stub_request(:get, "#{endpoint}/v1/entities/items/Q42")
+             .with(headers: { "User-Agent" => user_agent })
+             .to_return(status: 200, body: "{}")
+
+      api_client.get_item("Q42")
+
+      expect(stub).to have_been_requested
+    end
+  end
+
   describe "path segments" do
     it "escapes a language code, so it cannot reach another resource" do
       api_client.get_item_label("Q1", "../../Q2/labels/en")
